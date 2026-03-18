@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Mini Bhulekh UP</title>
+</head>
+<body style="text-align: center; font-family: Arial;">
+    <h2>अपना खसरा नंबर भरें (101, 102 या 103)</h2>
+    <form method="POST">
+        <input type="text" name="khasra" placeholder="Enter Khasra No." required>
+        <button type="submit">Search</button>
+    </form>
+
+    {% if result %}
+        <div style="margin-top: 20px; border: 1px solid #ccc; display: inline-block; padding: 20px;">
+            <h3>रिपोर्ट (Land Report)</h3>
+            <p><strong>Owner Name:</strong> {{ result.owner }}</p>
+            <p><strong>Area:</strong> {{ result.area }}</p>
+            <p><strong>Village:</strong> {{ result.village }}</p>
+        </div>
+    {% elif result == None and request.method == 'POST' %}
+        <p style="color: red;">रिकॉर्ड नहीं मिला!</p>
+    {% endif %}
+</body>
+</html>
